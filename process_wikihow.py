@@ -2,11 +2,11 @@
 import json, os, re
 from tqdm import tqdm
 
-RAW    = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG/corpus/wikihow/raw/wikihow.json")
-PROC   = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG/corpus/wikihow/processed/wikihow_docs.json")
-G1_OUT = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG/corpus/wikihow/g1_sentence")
-G2_OUT = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG/corpus/wikihow/g2_paragraph")
-G3_OUT = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG/corpus/wikihow/g3_section")
+RAW    = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/raw/wikihow.json")
+PROC   = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/processed/wikihow_docs.json")
+G1_OUT = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/g1_sentence")
+G2_OUT = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/g2_paragraph")
+G3_OUT = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/g3_section")
 os.makedirs(os.path.dirname(PROC), exist_ok=True)
 
 os.makedirs(G1_OUT, exist_ok=True)

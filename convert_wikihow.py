@@ -1,13 +1,22 @@
-import pandas as pd, json
+# convert_wikihow.py
+import pandas as pd
+import json, os
 
-IN_PATH  = r"C:\Users\bsshr\OneDrive\Desktop\AdaptiveRAG\corpus\wikihow\raw\wikihow.csv"
-OUT_PATH = r"C:\Users\bsshr\OneDrive\Desktop\AdaptiveRAG\corpus\wikihow\raw\wikihow.json"
+IN_PATH  = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/raw/wikihow.csv")
+OUT_PATH = os.path.expanduser("~/Desktop/AdaptiveRAG/corpus/wikihow/raw/wikihow.json")
 
-print("Reading 10000 rows...")
-df = pd.read_csv(IN_PATH, nrows=10000)
-records = [{"title": str(r.get("title","")), "summary": str(r.get("headline","")), "text": str(r.get("text",""))} for _, r in df.iterrows()]
+print("[INFO] Converting CSV → JSON...")
+df   = pd.read_csv(IN_PATH)
+data = df.to_dict(orient="records")
 
-with open(OUT_PATH, "w", encoding="utf-8") as f:
-    json.dump(records, f, indent=2)
+with open(OUT_PATH, "w") as f:
+    json.dump(data, f, indent=2)
 
-print(f"Done: {len(records)} articles")
+print(f"✅ WikiHow saved    → {OUT_PATH}")
+print(f"   Total articles  : {len(data)}")
+print(f"   Sample title    : {data[0]['title']}")
+print(f"   Sample keys     : {list(data[0].keys())}")
+print(f"\n   First article preview:")
+for k, v in data[0].items():
+    val = str(v)[:100]
+    print(f"   {k:20s} : {val}")

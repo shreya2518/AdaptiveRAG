@@ -4,7 +4,7 @@ import numpy as np
 import faiss
 from sentence_transformers import SentenceTransformer
 
-BASE       = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG")
+BASE       = os.path.expanduser("~/Desktop/AdaptiveRAG")
 MODEL_PATH = os.path.join(BASE, "models/all-MiniLM-L6-v2")
 
 import torch

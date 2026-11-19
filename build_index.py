@@ -10,14 +10,14 @@ import torch
 DEVICE = "mps" if torch.backends.mps.is_available() else "cpu"
 print(f"[INFO] Using device : {DEVICE}")
 
-MODEL_NAME = r"C:\Users\bsshr\OneDrive\Desktop\AdaptiveRAG\models\all-MiniLM-L6-v2"
+MODEL_NAME = r"C:\Users\bsshr\Desktop/AdaptiveRAG\models\all-MiniLM-L6-v2"
 
 print(f"[INFO] Loading model: {MODEL_NAME}")
 model = SentenceTransformer(MODEL_NAME, device=DEVICE)
 DIM   = model.get_sentence_embedding_dimension()
 print(f"[INFO] Embedding dim: {DIM}")
 
-BASE = r"C:\Users\bsshr\OneDrive\Desktop\AdaptiveRAG"
+BASE = r"C:\Users\bsshr\Desktop/AdaptiveRAG"
 
 # ── files to index ────────────────────────────────────────────────────────────
 INDEX_JOBS = [

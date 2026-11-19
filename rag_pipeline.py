@@ -59,7 +59,7 @@ import os, faiss as _faiss
 from sentence_transformers import SentenceTransformer
 import torch
 
-BASE       = os.path.expanduser("~/OneDrive/Desktop/AdaptiveRAG")
+BASE       = os.path.expanduser("~/Desktop/AdaptiveRAG")
 MODEL_PATH = os.path.join(BASE, "models/all-MiniLM-L6-v2")
 DEVICE     = "mps" if torch.backends.mps.is_available() else "cpu"
 
